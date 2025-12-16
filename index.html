@@ -1,0 +1,1748 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Legal Directory Tree — Coding Dictionary & User Guide</title>
+  <style>
+    :root{
+      --bg:#f6f8fc;
+      --panel:#ffffff;
+      --panel2:#fbfcff;
+      --text:#0f172a;
+      --muted:#475569;
+      --muted2:#64748b;
+      --line:#e5e7eb;
+      --line2:#dbe3f3;
+      --accent:#2563eb;
+      --shadow: 0 10px 26px rgba(15,23,42,.08);
+      --shadow2: 0 6px 18px rgba(15,23,42,.06);
+      --radius: 16px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(900px 420px at 12% 0%, rgba(37,99,235,.08), transparent 60%),
+        radial-gradient(820px 420px at 92% 10%, rgba(5,150,105,.07), transparent 60%),
+        linear-gradient(180deg, var(--bg), #f3f6ff 60%, #f6f8fc);
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1280px;margin:0 auto;padding:26px 18px 56px}
+    header{
+      border:1px solid var(--line2);
+      border-radius:var(--radius);
+      background:linear-gradient(180deg, var(--panel), var(--panel2));
+      box-shadow:var(--shadow);
+      padding:18px 18px 12px;
+    }
+    .topbar{
+      display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;
+    }
+    .title{display:flex;gap:12px;align-items:flex-start}
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      background:linear-gradient(135deg, rgba(37,99,235,.95), rgba(5,150,105,.75));
+      box-shadow: 0 10px 18px rgba(37,99,235,.12);
+      display:grid;place-items:center;flex:0 0 auto;
+    }
+    h1{margin:0;font-size:18px;line-height:1.25;letter-spacing:.2px}
+    .subtitle{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.55;max-width:980px}
+    .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .pill{
+      font-family:var(--mono);
+      font-size:12px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--line2);
+      background:rgba(37,99,235,.06);
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .btn{
+      appearance:none;
+      border:1px solid var(--line2);
+      background:#fff;
+      color:var(--text);
+      border-radius:12px;
+      padding:10px 12px;
+      font-size:13px;
+      cursor:pointer;
+      box-shadow:var(--shadow2);
+      display:flex;gap:8px;align-items:center;
+    }
+    .btn:hover{border-color:rgba(37,99,235,.35)}
+    .btn:active{transform:translateY(1px)}
+    .tabs{
+      margin-top:12px;
+      display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+      padding-top:10px;
+      border-top:1px solid var(--line);
+    }
+    .tab{
+      border:1px solid var(--line2);
+      background:#fff;
+      color:var(--muted);
+      padding:10px 12px;border-radius:12px;
+      cursor:pointer;font-size:13px;
+      box-shadow:var(--shadow2);
+    }
+    .tab.active{
+      color:var(--text);
+      border-color:rgba(37,99,235,.35);
+      background:linear-gradient(180deg, rgba(37,99,235,.10), rgba(37,99,235,.05));
+    }
+
+    .langSwitch{
+      display:flex;gap:0;
+      border:1px solid var(--line2);
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:var(--shadow2);
+      background:#fff;
+    }
+    .langBtn{
+      border:none;
+      background:transparent;
+      padding:10px 12px;
+      font-size:13px;
+      cursor:pointer;
+      color:var(--muted);
+      min-width:72px;
+      font-family:var(--mono);
+    }
+    .langBtn.active{
+      background:rgba(37,99,235,.10);
+      color:var(--text);
+    }
+    .langBtn + .langBtn{
+      border-left:1px solid var(--line2);
+    }
+
+    main{margin-top:14px}
+    .grid{display:grid;grid-template-columns: 1.2fr .8fr;gap:14px;align-items:start}
+    @media (max-width: 1060px){.grid{grid-template-columns:1fr}}
+    .card{
+      border:1px solid var(--line2);
+      background:var(--panel);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:14px;
+    }
+    .card h2{
+      margin:0 0 8px;
+      font-size:15px;
+      letter-spacing:.2px;
+      display:flex;gap:10px;align-items:center
+    }
+    .muted{color:var(--muted)}
+    .small{font-size:12px;line-height:1.55;color:var(--muted2)}
+    .sidebar{position:sticky;top:14px}
+    @media (max-width: 1060px){.sidebar{position:static}}
+    .toc{display:grid;gap:8px;margin-top:10px}
+    .toc a{
+      display:block;
+      padding:9px 10px;
+      border-radius:12px;
+      border:1px solid var(--line2);
+      background:#fff;
+      font-size:13px;
+      color:var(--text);
+      box-shadow:var(--shadow2);
+    }
+    .toc a:hover{border-color:rgba(37,99,235,.35); text-decoration:none}
+    .search{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+    .search input{
+      flex:1 1 280px;
+      padding:10px 12px;border-radius:12px;
+      border:1px solid var(--line2);
+      background:#fff;
+      color:var(--text);
+      outline:none;
+      font-size:13px;
+      box-shadow:var(--shadow2);
+    }
+    .search input::placeholder{color:rgba(100,116,139,.85)}
+    .hint{font-family:var(--mono);font-size:12px;color:var(--muted2)}
+    .section{
+      margin-top:12px;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line2);
+      background:linear-gradient(180deg, #ffffff, #fbfcff);
+    }
+    .section h3{margin:0 0 8px;font-size:13px;letter-spacing:.2px;display:flex;gap:10px;align-items:center}
+    .section p{margin:6px 0; line-height:1.65; font-size:13px; color:var(--text)}
+    .section ul{margin:6px 0 6px 20px; padding:0}
+    .section li{margin:4px 0; line-height:1.62; font-size:13px}
+    .section ol{margin:6px 0 6px 20px}
+    .hr{height:1px;background:var(--line); margin:12px 0;border-radius:99px}
+    .code{
+      font-family:var(--mono);
+      font-size:12px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px dashed rgba(37,99,235,.35);
+      background:rgba(37,99,235,.06);
+      overflow:auto;
+      white-space:pre-wrap;
+      line-height:1.55;
+      color:var(--text);
+    }
+    .quote{
+      border-left:3px solid rgba(37,99,235,.55);
+      padding:8px 10px;
+      background:rgba(37,99,235,.06);
+      border-radius:12px;
+      margin:8px 0;
+      font-size:13px;
+      line-height:1.65;
+      color:var(--text);
+    }
+    .table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:14px;
+      border:1px solid var(--line2);
+      margin-top:10px;
+    }
+    .table th,.table td{
+      padding:10px 10px;
+      border-bottom:1px solid var(--line);
+      vertical-align:top;
+      font-size:13px;
+      line-height:1.55;
+      background:#fff;
+    }
+    .table th{
+      font-size:12px;
+      font-family:var(--mono);
+      color:var(--muted);
+      background:rgba(37,99,235,.06);
+      text-align:left;
+    }
+    .table tr:last-child td{border-bottom:none}
+    details{
+      border:1px solid var(--line2);
+      border-radius:14px;
+      padding:10px 12px;
+      background:#fff;
+      margin-top:10px;
+      box-shadow:var(--shadow2);
+    }
+    details summary{
+      cursor:pointer;
+      list-style:none;
+      display:flex;gap:10px;align-items:center;justify-content:space-between;
+      font-weight:700;font-size:13px;
+    }
+    details summary::-webkit-details-marker{display:none}
+    .hide{display:none}
+    footer{margin-top:18px;color:var(--muted2);font-size:12px;text-align:center}
+    .hl{
+      outline:2px solid rgba(37,99,235,.55);
+      background:rgba(37,99,235,.08);
+      border-radius:10px;
+      transition: outline .2s ease;
+    }
+    [data-lang][hidden]{display:none !important}
+
+    @media print{
+      body{background:#fff}
+      header,.tabs,.actions,.search,footer{display:none !important}
+      .card{box-shadow:none;border-color:#cbd5e1}
+      details{break-inside:avoid; box-shadow:none}
+      .wrap{max-width:none;padding:0}
+      .grid{grid-template-columns:1fr}
+      .code{border-color:#94a3b8;background:#f8fafc}
+      .table{border-color:#cbd5e1}
+      .table th{background:#f1f5f9}
+      .quote{background:#f8fafc;border-left-color:#94a3b8}
+      .section{border-color:#cbd5e1;background:#fff}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="topbar">
+        <div class="title">
+          <div class="logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M6 20V8.5C6 7.12 7.12 6 8.5 6H20" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M18 4H8.8C6.15 4 4 6.15 4 8.8V20" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M10 10H18" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M10 14H18" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1>
+              <span data-lang="vi">Legal Directory Tree — Bộ từ điển mã hóa &amp; Hướng dẫn sử dụng</span>
+              <span data-lang="en" hidden>Legal Directory Tree — Coding Dictionary &amp; User Guide</span>
+            </h1>
+            <div class="subtitle">
+              <span data-lang="vi">Chuẩn hóa mã (ID), cấu trúc và thuộc tính mapping cho Legal Directory Tree; đồng thời hướng dẫn cách đọc và truy vết liên kết trên sơ đồ.</span>
+              <span data-lang="en" hidden>Standardize IDs, structure, and mapping attributes for the Legal Directory Tree; and provide instructions on how to read and trace linkages on the diagrams.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <div class="langSwitch" role="group" aria-label="Language switch">
+            <button class="langBtn active" id="btnVI" type="button">VIE</button>
+            <button class="langBtn" id="btnEN" type="button">ENG</button>
+          </div>
+
+          <span class="pill">Single Standard • 6 Relationships • Phase 1+2</span>
+
+          <button class="btn" id="btnPrint" title="Print / Export PDF">
+            <span data-lang="vi">In / PDF</span>
+            <span data-lang="en" hidden>Print / PDF</span>
+          </button>
+
+          <button class="btn" id="btnCopyLink" title="Copy current tab + language link">
+            <span data-lang="vi">Copy link</span>
+            <span data-lang="en" hidden>Copy link</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Tabs">
+        <button class="tab active" id="tabDict" role="tab" aria-selected="true" aria-controls="panelDict">
+          <span data-lang="vi">Tab 1 — Bộ từ điển</span>
+          <span data-lang="en" hidden>Tab 1 — Dictionary</span>
+        </button>
+        <button class="tab" id="tabGuide" role="tab" aria-selected="false" aria-controls="panelGuide">
+          <span data-lang="vi">Tab 2 — Hướng dẫn sử dụng</span>
+          <span data-lang="en" hidden>Tab 2 — User Guide</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- TAB 1 -->
+      <section id="panelDict" role="tabpanel" aria-labelledby="tabDict">
+        <div class="grid">
+          <div class="card">
+            <!-- VI -->
+            <div data-lang="vi">
+              <h2>BỘ TỪ ĐIỂN MÃ HÓA — CHO CÂY THƯ MỤC PHÁP LÝ (LEGAL DIRECTORY TREE)</h2>
+              <div class="muted">
+                Quy định chuẩn về tiền tố mã, quy tắc đặt mã và thuộc tính dữ liệu áp dụng thống nhất cho toàn bộ Legal Directory Tree.
+              </div>
+
+              <div class="section" id="dict-i">
+                <h3>I. MỤC ĐÍCH</h3>
+                <ol>
+                  <li>Chuẩn hoá <b>cách đặt mã (ID), phân nhóm và thuộc tính quản lý</b> cho toàn bộ “Cây thư mục pháp lý” (Legal Directory Tree) của Công ty.</li>
+                  <li>Đảm bảo:
+                    <ul>
+                      <li>Mọi đơn vị sử dụng <b>cùng một hệ mã</b> cho tài liệu, quy trình, sự kiện, văn bản pháp luật, cơ quan quản lý.</li>
+                      <li>Dữ liệu có thể dùng đồng thời cho:
+                        <ul>
+                          <li>Tra cứu, kiểm soát tuân thủ, so sánh hiện trạng với yêu cầu pháp luật.</li>
+                          <li>Tích hợp với các công cụ số/AI nội bộ trong tương lai.</li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="section" id="dict-ii">
+                <h3>II. PHẠM VI ÁP DỤNG</h3>
+                <p>Bộ từ điển này áp dụng cho <b>toàn bộ Cây thư mục pháp lý</b>, bao gồm ít nhất 06 nhóm quan hệ:</p>
+                <ol>
+                  <li>Quan hệ Giám sát / Quy định (Supervisory / Regulatory)</li>
+                  <li>Quan hệ Hợp đồng (Contractual)</li>
+                  <li>Quan hệ Lao động (Employment)</li>
+                  <li>Quan hệ Dịch vụ / Thuê ngoài (Service-Based / Outsourced)</li>
+                  <li>Quan hệ Thương mại / Tài chính (Commercial / Financial)</li>
+                  <li>Quan hệ Cổ đông / Quản trị (Shareholder / Governance)</li>
+                </ol>
+                <p>Các nhóm khác (nếu bổ sung sau này) vẫn phải tuân thủ bộ từ điển này.</p>
+              </div>
+
+              <div class="section" id="dict-iii">
+                <h3>III. NGUYÊN TẮC CHUNG KHI MÃ HÓA</h3>
+                <ol>
+                  <li><b>Một tiền tố – một loại đối tượng</b>; không sử dụng trùng/nhầm giữa các loại.</li>
+                  <li><b>Mã phải ổn định</b>, hạn chế thay đổi để không làm gãy liên kết giữa Luật – Tài liệu – Quy trình – Sự kiện.</li>
+                  <li>Tên mã (ID) ưu tiên:
+                    <ul>
+                      <li>Ngắn gọn, dễ nhớ, có logic (FORM, DOMAIN, THEME…).</li>
+                      <li>Không gắn với tên cá nhân hoặc thuật ngữ nội bộ khó hiểu.</li>
+                    </ul>
+                  </li>
+                  <li>Mỗi đối tượng (văn bản pháp luật, tài liệu, quy trình, sự kiện…) có <b>một mã duy nhất</b> trong toàn hệ thống.</li>
+                </ol>
+              </div>
+
+              <div class="section" id="dict-iv">
+                <h3>IV. CÁC TRỤC QUAN HỆ (RELATIONSHIP AXES)</h3>
+                <p>Mã trục quan hệ dùng để gắn mỗi đối tượng vào 01 hoặc nhiều nhóm quan hệ.</p>
+                <ul>
+                  <li><b>AX-SUP – Supervisory / Regulatory</b><br/>Quan hệ giám sát, quản lý nhà nước, Sở GDCK, VSDC, NHNN, Thuế, Lao động – BHXH, thanh tra – kiểm toán,…</li>
+                  <li><b>AX-CON – Contractual</b><br/>Quan hệ hợp đồng với khách hàng, nhà cung cấp, đối tác, ngân hàng, tổ chức tư vấn,…</li>
+                  <li><b>AX-EMP – Employment</b><br/>Quan hệ lao động, tuyển dụng, HĐLĐ, kỷ luật, lương thưởng, phúc lợi, BHXH,…</li>
+                  <li><b>AX-SRV – Service-Based / Outsourced</b><br/>Quan hệ dịch vụ thuê ngoài: CNTT, lưu trữ, call center, bảo trì, vệ sinh, bảo vệ, tư vấn,…</li>
+                  <li><b>AX-COM – Commercial / Financial</b><br/>Giao dịch thương mại, tài chính, tín dụng, bảo lãnh, bảo hiểm, mua bán hàng hóa/dịch vụ,…</li>
+                  <li><b>AX-GOV – Shareholder / Governance</b><br/>Cổ đông, ĐHĐCĐ, HĐQT, Ban Kiểm soát, Điều lệ, Quy chế quản trị, chính sách nội bộ cấp công ty.</li>
+                </ul>
+              </div>
+
+              <div class="section" id="dict-v">
+                <h3>V. NHÓM ĐỐI TƯỢNG &amp; TIỀN TỐ MÃ DÙNG CHUNG</h3>
+                <p>Áp dụng cho toàn bộ Legal Directory Tree.</p>
+                <ol>
+                  <li><b>ST-xxxx – Stakeholder</b>
+                    <ul>
+                      <li>Cơ quan, tổ chức, bên liên quan <b>bên ngoài</b> Công ty.</li>
+                      <li>Ví dụ: Bộ, Sở, SSC, Sở GDCK, VSDC, NHNN, Thuế, BHXH, ngân hàng, kiểm toán, cổ đông lớn, khách hàng nhóm đặc biệt,…</li>
+                    </ul>
+                  </li>
+                  <li><b>LB-xxxx – Legal Basis</b>
+                    <ul>
+                      <li>Văn bản pháp luật/quy chế/quy định làm căn cứ: Luật, Nghị định, Thông tư, Quy chế, Quy định của cơ quan quản lý, tổ chức tự quản,…</li>
+                    </ul>
+                  </li>
+                  <li><b>DOC-xxxx – Document</b>
+                    <ul>
+                      <li>Loại hồ sơ, giấy tờ, báo cáo, công bố, biểu mẫu… (nhóm tài liệu, không phải từng file lẻ).</li>
+                    </ul>
+                  </li>
+                  <li><b>PR-xxxx – Process</b>
+                    <ul>
+                      <li>Quy trình/SOP nội bộ: cấp công ty, nghiệp vụ, IT, hỗ trợ,…</li>
+                    </ul>
+                  </li>
+                  <li><b>EV-xxxx – Event</b>
+                    <ul>
+                      <li>Sự kiện pháp lý/kinh doanh quan trọng: tăng vốn, đổi trụ sở, đổi NĐDPL, bổ sung nghiệp vụ, phát triển sản phẩm mới, xử phạt, M&amp;A, sự cố IT nghiêm trọng,…</li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="section" id="dict-vi">
+                <h3>VI. QUY TẮC ĐẶT MÃ CỤ THỂ</h3>
+
+                <div class="hr"></div>
+
+                <p><b>1. ST – STAKEHOLDERS</b></p>
+                <p><b>Cấu trúc mã:</b></p>
+                <div class="code">ST-[ABBR]</div>
+                <ul>
+                  <li><b>ABBR:</b> viết tắt ổn định của tên cơ quan/tổ chức.</li>
+                </ul>
+                <p><b>Ví dụ (giám sát/quy định):</b></p>
+                <ul>
+                  <li>ST-MOF – Bộ Tài chính</li>
+                  <li>ST-SSC – Ủy ban Chứng khoán Nhà nước</li>
+                  <li>ST-VNX – Sở Giao dịch Chứng khoán Việt Nam</li>
+                  <li>ST-HOSE – Sở GDCK TP.HCM</li>
+                  <li>ST-HNX – Sở GDCK Hà Nội</li>
+                  <li>ST-VSDC – Tổng công ty Lưu ký &amp; Bù trừ CK Việt Nam</li>
+                  <li>ST-GDT – Tổng cục Thuế</li>
+                  <li>ST-TAX-LOCAL – Cục Thuế địa phương</li>
+                  <li>ST-SBV – Ngân hàng Nhà nước Việt Nam</li>
+                  <li>ST-SBV-AML – Đơn vị đầu mối Phòng, chống rửa tiền thuộc NHNN</li>
+                  <li>ST-BHXH-LOCAL – Cơ quan BHXH địa phương</li>
+                </ul>
+                <p><b>Ví dụ (quan hệ khác):</b></p>
+                <ul>
+                  <li>ST-EXT-AUDIT – Công ty kiểm toán độc lập</li>
+                  <li>ST-MAJORSHARE – Cổ đông lớn</li>
+                  <li>ST-KEYCLIENT-A – Nhóm khách hàng trọng yếu A</li>
+                </ul>
+
+                <div class="hr"></div>
+
+                <p><b>2. LB – LEGAL BASIS</b></p>
+                <p><b>Cấu trúc mã:</b></p>
+                <div class="code">LB-[FORM]-[DOMAIN]-[SHORT]</div>
+                <ul>
+                  <li><b>FORM</b> – loại văn bản:
+                    <ul>
+                      <li>LAW – Luật, Bộ luật</li>
+                      <li>DEC – Nghị định</li>
+                      <li>CIR – Thông tư</li>
+                      <li>REG – Quy chế, Quy định, Quy tắc (của SSC, Sở, VSDC, NHNN, tập đoàn mẹ,…)</li>
+                    </ul>
+                  </li>
+                  <li><b>DOMAIN</b> – lĩnh vực pháp lý chính:
+                    <ul>
+                      <li>SEC – Chứng khoán</li>
+                      <li>ENT – Doanh nghiệp</li>
+                      <li>INV – Đầu tư</li>
+                      <li>AML – Phòng, chống rửa tiền</li>
+                      <li>TAX – Thuế, quản lý thuế</li>
+                      <li>LABOR – Lao động</li>
+                      <li>SOCIAL – BHXH, BHYT, BHTN</li>
+                      <li>SBV – Ngân hàng, tổ chức tín dụng</li>
+                      <li>CIVIL – Dân sự, hợp đồng dân sự</li>
+                      <li>COM – Thương mại nói chung</li>
+                      <li>OTHER – Trường hợp khác</li>
+                    </ul>
+                  </li>
+                  <li><b>SHORT</b> – số hiệu hoặc từ khóa:
+                    <ul>
+                      <li>Có thể là số văn bản (155, 156, 68, 119, …) hoặc từ khoá (DISC, FIRM, DEPOSIT, LIST,…).</li>
+                    </ul>
+                  </li>
+                </ul>
+                <p><b>Ví dụ:</b></p>
+                <ul>
+                  <li>LB-LAW-SEC – Luật Chứng khoán</li>
+                  <li>LB-DEC-SEC-155 – Nghị định 155/2020/NĐ-CP (chi tiết Luật CK)</li>
+                  <li>LB-DEC-SEC-156 – Nghị định 156/2020/NĐ-CP (xử phạt lĩnh vực CK)</li>
+                  <li>LB-CIR-SEC-DISC – Thông tư về công bố thông tin trên TTCK</li>
+                  <li>LB-CIR-SEC-FIRM – Thông tư về tổ chức, hoạt động CTCK</li>
+                  <li>LB-CIR-SEC-DEPOSIT – Thông tư về đăng ký, lưu ký, bù trừ, thanh toán CK</li>
+                  <li>LB-REG-HOSE-LIST – Quy chế niêm yết/giao dịch trên HOSE</li>
+                  <li>LB-REG-VSDC-MEM – Quy chế thành viên của VSDC</li>
+                  <li>LB-LAW-ENT – Luật Doanh nghiệp</li>
+                  <li>LB-LAW-LABOR – Bộ luật Lao động</li>
+                  <li>LB-LAW-AML – Luật Phòng, chống rửa tiền</li>
+                  <li>LB-DEC-TAX – Nghị định về quản lý thuế</li>
+                </ul>
+
+                <div class="hr"></div>
+
+                <p><b>3. DOC – DOCUMENTS</b></p>
+                <p><b>Cấu trúc mã:</b></p>
+                <div class="code">DOC-[DOMAIN]-[DETAIL or NN]</div>
+                <ul>
+                  <li><b>DOMAIN</b> – nhóm tài liệu:
+                    <ul>
+                      <li>ENT – Đăng ký doanh nghiệp</li>
+                      <li>SEC – Giấy phép/chấp thuận về chứng khoán</li>
+                      <li>MEM – Hợp đồng/thỏa thuận thành viên (HOSE, HNX, VSDC, ngân hàng thanh toán,…)</li>
+                      <li>DISC – Công bố thông tin</li>
+                      <li>REP – Báo cáo (định kỳ, bất thường)</li>
+                      <li>INSP – Thanh tra, kiểm tra</li>
+                      <li>SANC – Xử phạt, khắc phục hậu quả</li>
+                      <li>AML – Tài liệu/phê duyệt/đăng ký AML</li>
+                      <li>TAX – Hồ sơ thuế</li>
+                      <li>LABOR – Hồ sơ lao động</li>
+                      <li>BHXH – Hồ sơ BHXH/BHYT/BHTN</li>
+                      <li>CLIENT – Hồ sơ và hợp đồng với khách hàng</li>
+                      <li>GOV – Hồ sơ quản trị công ty (Điều lệ, Quy chế HĐQT, Quy chế quản trị,…)</li>
+                      <li>HR – Hồ sơ nhân sự (HĐLĐ, quyết định, đánh giá,…)</li>
+                      <li>FIN – Hồ sơ tài chính/tín dụng/bảo lãnh/bảo hiểm,…</li>
+                      <li>IT – Hồ sơ kỹ thuật/CNTT (SLA, DRP, BCP, biên bản nghiệm thu hệ thống,…)</li>
+                    </ul>
+                  </li>
+                  <li><b>DETAIL or NN</b> – mô tả ngắn hoặc số thứ tự.</li>
+                </ul>
+                <p><b>Ví dụ:</b></p>
+                <ul>
+                  <li>DOC-ENT-ERC – GCN ĐKDN và hồ sơ thay đổi đăng ký doanh nghiệp</li>
+                  <li>DOC-SEC-LIC-MAIN – Giấy phép thành lập và hoạt động CTCK</li>
+                  <li>DOC-SEC-LIC-BIZ – Hồ sơ chấp thuận từng nghiệp vụ CK</li>
+                  <li>DOC-MEM-HOSE – Thỏa thuận thành viên với HOSE</li>
+                  <li>DOC-MEM-VSDC – Thỏa thuận thành viên với VSDC</li>
+                  <li>DOC-DISC-REGULAR – Bộ công bố thông tin định kỳ</li>
+                  <li>DOC-DISC-ADHOC – Công bố thông tin bất thường</li>
+                  <li>DOC-REP-SSC-PER – Bộ báo cáo định kỳ gửi SSC</li>
+                  <li>DOC-INSP-DEC – Quyết định thanh tra, kiểm tra</li>
+                  <li>DOC-SANC-DEC – Quyết định xử phạt vi phạm hành chính</li>
+                  <li>DOC-AML-REGISTER – Hồ sơ đăng ký đầu mối AML</li>
+                  <li>DOC-TAX-DECL – Hồ sơ kê khai/quyết toán thuế</li>
+                  <li>DOC-BHXH-REGISTER – Hồ sơ đăng ký tham gia BHXH, BHYT, BHTN</li>
+                  <li>DOC-GOV-CHARTER – Điều lệ công ty</li>
+                  <li>DOC-GOV-BOD-RULE – Quy chế hoạt động HĐQT</li>
+                  <li>DOC-CLIENT-MASTER – Hợp đồng khung dịch vụ chứng khoán với khách hàng</li>
+                  <li>DOC-FIN-LOAN-MASTER – Hợp đồng tín dụng khung với ngân hàng</li>
+                </ul>
+
+                <div class="hr"></div>
+
+                <p><b>4. PR – PROCESSES</b></p>
+                <p><b>Cấu trúc mã:</b></p>
+                <div class="code">PR-[DOMAIN]-[NN]</div>
+                <ul>
+                  <li><b>DOMAIN</b> – nhóm quy trình:
+                    <ul>
+                      <li>DISC – Công bố thông tin</li>
+                      <li>REP – Báo cáo</li>
+                      <li>AML – KYC/AML/giám sát giao dịch đáng ngờ</li>
+                      <li>AC – Tài khoản (mở, thay đổi, đóng, phong tỏa,…)</li>
+                      <li>TRADING – Giao dịch CK cơ sở</li>
+                      <li>DEP – Lưu ký, bù trừ, thanh toán</li>
+                      <li>DER – Chứng khoán phái sinh</li>
+                      <li>BOND – Trái phiếu</li>
+                      <li>NEWBIZ – Phê duyệt &amp; vận hành sản phẩm/dịch vụ mới</li>
+                      <li>IT – CNTT (cấp quyền, change, incident, BCP/DRP,…)</li>
+                      <li>INSP – Thanh tra, kiểm tra</li>
+                      <li>SANC – Khắc phục sau xử phạt</li>
+                      <li>HR – Nhân sự (tuyển dụng, đánh giá, kỷ luật, thôi việc,…)</li>
+                      <li>LABOR – Quan hệ lao động, tranh chấp lao động</li>
+                      <li>GOV – Quản trị công ty (ĐHĐCĐ, HĐQT, BKS,…)</li>
+                      <li>TAX – Quy trình thuế</li>
+                      <li>FIN – Quy trình tài chính, tín dụng, bảo lãnh,…</li>
+                      <li>CTR – Quy trình hợp đồng (soạn, rà soát, phê duyệt, ký, lưu trữ, gia hạn,…)</li>
+                    </ul>
+                  </li>
+                  <li><b>NN</b> – số thứ tự (01, 02, 03,…).</li>
+                </ul>
+                <p><b>Ví dụ:</b></p>
+                <ul>
+                  <li>PR-DISC-01 – Quy trình công bố thông tin trên TTCK</li>
+                  <li>PR-REP-SSC-01 – Quy trình lập và gửi báo cáo định kỳ SSC</li>
+                  <li>PR-AC-OPEN-01 – Quy trình mở tài khoản giao dịch CK</li>
+                  <li>PR-DEP-SETTLE-01 – Quy trình thanh toán với VSDC</li>
+                  <li>PR-DER-AC-01 – Quy trình mở tài khoản phái sinh</li>
+                  <li>PR-RISK-NEWBIZ-01 – Quy trình phê duyệt sản phẩm/dịch vụ mới</li>
+                  <li>PR-IT-CHANGE-01 – Quy trình quản lý thay đổi hệ thống giao dịch</li>
+                  <li>PR-IT-INCIDENT-01 – Quy trình xử lý sự cố CNTT ảnh hưởng giao dịch</li>
+                  <li>PR-INSP-COORD-01 – Quy trình phối hợp thanh tra, kiểm tra</li>
+                  <li>PR-SANC-REMEDY-01 – Quy trình lập kế hoạch và khắc phục sau xử phạt</li>
+                  <li>PR-CTR-REVIEW-01 – Quy trình soát xét hợp đồng</li>
+                  <li>PR-GOV-GM-01 – Quy trình tổ chức ĐHĐCĐ</li>
+                  <li>PR-HR-RECRUIT-01 – Quy trình tuyển dụng nhân sự</li>
+                </ul>
+
+                <div class="hr"></div>
+
+                <p><b>5. EV – EVENTS</b></p>
+                <p><b>Cấu trúc mã:</b></p>
+                <div class="code">EV-[THEME]-[SHORT]</div>
+                <ul>
+                  <li><b>THEME</b> – chủ đề sự kiện:
+                    <ul>
+                      <li>CAP – Vốn</li>
+                      <li>HQ – Trụ sở</li>
+                      <li>REP – Người đại diện theo PL/Tổng Giám đốc</li>
+                      <li>BIZ – Nghiệp vụ</li>
+                      <li>PROD – Sản phẩm/dịch vụ</li>
+                      <li>SANC – Thanh tra/xử phạt/kết luận kiểm tra</li>
+                      <li>GOV – Quản trị/cổ đông</li>
+                      <li>MNA – M&amp;A, chuyển nhượng, tái cấu trúc</li>
+                      <li>ITINC – Sự cố CNTT nghiêm trọng</li>
+                      <li>DISPUTE – Tranh chấp (khách hàng, lao động, đối tác,…)</li>
+                    </ul>
+                  </li>
+                  <li><b>SHORT</b> – mô tả thêm: INC (increase), CHANGE, NEW,…</li>
+                </ul>
+                <p><b>Ví dụ:</b></p>
+                <ul>
+                  <li>EV-CAP-INC – Tăng vốn điều lệ</li>
+                  <li>EV-HQ-CHANGE – Thay đổi trụ sở chính</li>
+                  <li>EV-REP-CHANGE – Thay đổi NĐDPL/Tổng Giám đốc</li>
+                  <li>EV-BIZ-ADD – Bổ sung nghiệp vụ chứng khoán</li>
+                  <li>EV-PROD-NEW – Triển khai sản phẩm/dịch vụ đầu tư mới</li>
+                  <li>EV-SANC – Bị xử phạt/kết luận thanh tra, kiểm tra</li>
+                  <li>EV-GOV-GM – Tổ chức ĐHĐCĐ thường niên/bất thường</li>
+                  <li>EV-MNA-DEAL – Thực hiện thương vụ M&amp;A</li>
+                  <li>EV-ITINC-OUTAGE – Sự cố hệ thống giao dịch gián đoạn nghiêm trọng</li>
+                </ul>
+              </div>
+
+              <div class="section" id="dict-vii">
+                <h3>VII. LIÊN KẾT “CĂN CỨ: [LB-…]” TRONG DOC &amp; PR</h3>
+                <ol>
+                  <li>Mỗi <b>Document (DOC)</b> và <b>Process (PR)</b> phải ghi rõ <b>căn cứ pháp lý</b> bằng câu chuẩn sau:</li>
+                </ol>
+                <div class="quote"><b>Căn cứ:</b> [LB-xxx], [LB-yyy], …</div>
+                <ol start="2">
+                  <li>Danh sách [LB-xxx] phải trùng với mã LB đã được định nghĩa theo Bộ từ điển này.</li>
+                  <li>Mục đích:
+                    <ul>
+                      <li>Cho phép truy ngược nghĩa vụ: từ <b>Luật/Nghị định/Thông tư (LB)</b> → <b>các tài liệu/quy trình/sự kiện</b> liên quan.</li>
+                      <li>Hỗ trợ kiểm tra tác động: khi một LB sửa đổi → có thể nhanh chóng liệt kê các DOC/PR/EV cần rà soát, cập nhật.</li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="section" id="dict-viii">
+                <h3>VIII. THUỘC TÍNH QUẢN LÝ &amp; MAPPING (ÁP DỤNG CHUNG)</h3>
+                <p>Các thuộc tính dưới đây được áp dụng chung cho mọi đối tượng trong Legal Directory Tree khi đưa vào bảng dữ liệu (Excel/DB).</p>
+
+                <p><b>1. Danh sách thuộc tính chuẩn</b></p>
+
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>FIELD</th>
+                      <th>MÔ TẢ / GIÁ TRỊ CHUẨN</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><b>OBJECT_TYPE</b></td>
+                      <td>Loại đối tượng: LB / DOC / PR / EV / ST</td>
+                    </tr>
+                    <tr>
+                      <td><b>OBJECT_ID</b></td>
+                      <td>Mã ID theo đúng quy tắc đặt mã (VD: LB-CIR-SEC-DISC, DOC-DISC-ADHOC, PR-DISC-01, EV-CAP-INC,…)</td>
+                    </tr>
+                    <tr>
+                      <td><b>OBJECT_NAME_VI</b></td>
+                      <td>Tên tiếng Việt đầy đủ của đối tượng</td>
+                    </tr>
+                    <tr>
+                      <td><b>OBJECT_NAME_EN</b></td>
+                      <td>Tên tiếng Anh tương ứng (nếu công ty áp dụng song ngữ)</td>
+                    </tr>
+                    <tr>
+                      <td><b>AXIS</b></td>
+                      <td>Trục/trục quan hệ áp dụng. Giá trị: AX-SUP, AX-CON, AX-EMP, AX-SRV, AX-COM, AX-GOV. Trường hợp áp dụng nhiều trục có thể ghi: “AX-SUP; AX-GOV”.</td>
+                    </tr>
+                    <tr>
+                      <td><b>REQ_TYPE</b></td>
+                      <td>
+                        Loại yêu cầu của đối tượng (dùng chủ yếu với DOC và PR). Giá trị chuẩn:
+                        <ul>
+                          <li><b>REQ-L</b> – Bắt buộc theo luật/quy định (Luật, Nghị định, Thông tư, Quy chế chính thức)</li>
+                          <li><b>REQ-R</b> – Bắt buộc theo yêu cầu cơ quan quản lý/đối tác (SSC, Sở GDCK, VSDC, NHNN, ngân hàng, kiểm toán, đối tác chiến lược,…)</li>
+                          <li><b>REQ-I</b> – Do nội bộ tự đặt ra (internal), không bắt buộc theo luật nhưng cần cho vận hành/quản trị</li>
+                          <li><b>REQ-B</b> – Best practice/chuẩn mực nghề nghiệp, nên có nhưng không bắt buộc</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><b>STATUS</b></td>
+                      <td>
+                        Tình trạng hiện tại của Công ty đối với đối tượng. Giá trị chuẩn:
+                        <ul>
+                          <li><b>STA-HAVE</b> – Đã có và đang áp dụng, phù hợp với yêu cầu hiện hành</li>
+                          <li><b>STA-PARTIAL</b> – Đã có nhưng chưa đầy đủ (thiếu phạm vi, thiếu cập nhật theo luật mới, thiếu thành phần quan trọng…)</li>
+                          <li><b>STA-MISS</b> – Chưa có (dù là REQ-L hoặc REQ-R → khoảng trống tuân thủ)</li>
+                          <li><b>STA-OBSOLETE</b> – Đã có nhưng lỗi thời/không còn phù hợp, cần sửa đổi hoặc bãi bỏ</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><b>OWNER</b></td>
+                      <td>Đơn vị sở hữu/chịu trách nhiệm chính (VD: LEGAL, COMPLIANCE, RISK, HR, FINANCE, TRADING, IT, BACKOFFICE, BOARD SECRETARY,…)</td>
+                    </tr>
+                    <tr>
+                      <td><b>LB_LIST</b></td>
+                      <td>Danh sách căn cứ pháp lý. Trùng với dòng “Căn cứ: …” trong DOC/PR. Ví dụ: <span class="code">[LB-LAW-SEC]; [LB-DEC-SEC-155]; [LB-CIR-SEC-DISC]</span></td>
+                    </tr>
+                    <tr>
+                      <td><b>FREQUENCY</b></td>
+                      <td>
+                        Tần suất thực hiện (đặc biệt cho DOC/PR là báo cáo, công bố, quy trình định kỳ). Giá trị gợi ý:
+                        <ul>
+                          <li>ONCE (một lần khi phát sinh sự kiện)</li>
+                          <li>ADHOC (phát sinh theo yêu cầu)</li>
+                          <li>DAILY / WEEKLY / MONTHLY / QUARTERLY / YEARLY</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><b>NOTE</b></td>
+                      <td>Ghi chú thông tin bổ sung: rủi ro, kế hoạch sửa đổi, liên kết tới hệ thống khác,…</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="section" id="dict-ix">
+                <h3>IX. SỬ DỤNG BỘ TỪ ĐIỂN TRONG THỰC TẾ</h3>
+                <ol>
+                  <li>Khi tạo mới hoặc rà soát <b>văn bản pháp lý, tài liệu, quy trình, sự kiện</b> trong Cây thư mục pháp lý:
+                    <ul>
+                      <li>Bắt buộc gán <b>OBJECT_TYPE, OBJECT_ID, OBJECT_NAME_VI, AXIS</b>.</li>
+                      <li>Nếu là DOC/PR: bắt buộc gán thêm <b>REQ_TYPE, STATUS, LB_LIST</b>.</li>
+                    </ul>
+                  </li>
+                  <li>Khi cần đánh giá mức độ tuân thủ so với pháp luật:
+                    <ul>
+                      <li>Lọc các dòng có <b>REQ_TYPE ∈ {REQ-L, REQ-R}</b> và <b>STATUS ∈ {STA-MISS, STA-PARTIAL}</b> → thu được danh sách khoảng trống tuân thủ cần xử lý.</li>
+                    </ul>
+                  </li>
+                  <li>Khi văn bản pháp luật (LB) sửa đổi hoặc ban hành mới:
+                    <ul>
+                      <li>Tìm theo <b>OBJECT_ID = LB-…</b>;</li>
+                      <li>Dùng <b>LB_LIST</b> để truy ra toàn bộ <b>DOC/PR/EV</b> liên quan cần rà soát, cập nhật.</li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- EN -->
+            <div data-lang="en" hidden>
+              <h2>CODING DICTIONARY — FOR THE LEGAL DIRECTORY TREE</h2>
+              <div class="muted">
+                Standard rules on code prefixes, code naming rules, and data attributes applied consistently across the entire Legal Directory Tree.
+              </div>
+
+              <div class="section" id="dict-i-en">
+                <h3>I. PURPOSE</h3>
+                <ol>
+                  <li>Standardize the <b>coding method (ID), categorization, and management attributes</b> for the entire “Legal Directory Tree” of the Company.</li>
+                  <li>Ensure that:
+                    <ul>
+                      <li>All units use <b>one unified coding system</b> for documents, processes, events, legal instruments, and regulators.</li>
+                      <li>The data can be used simultaneously for:
+                        <ul>
+                          <li>Lookup, compliance control, and comparison of the current state against legal requirements.</li>
+                          <li>Integration with internal digital/AI tools in the future.</li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="section" id="dict-ii-en">
+                <h3>II. SCOPE OF APPLICATION</h3>
+                <p>This dictionary applies to the <b>entire Legal Directory Tree</b>, including at least 06 relationship groups:</p>
+                <ol>
+                  <li>Supervisory / Regulatory relationship</li>
+                  <li>Contractual relationship</li>
+                  <li>Employment relationship</li>
+                  <li>Service-Based / Outsourced relationship</li>
+                  <li>Commercial / Financial relationship</li>
+                  <li>Shareholder / Governance relationship</li>
+                </ol>
+                <p>Other groups (if added later) must still comply with this dictionary.</p>
+              </div>
+
+              <div class="section" id="dict-iii-en">
+                <h3>III. GENERAL PRINCIPLES FOR CODING</h3>
+                <ol>
+                  <li><b>One prefix – one object type</b>; do not use duplicates or confuse types.</li>
+                  <li><b>Codes must be stable</b>, minimizing changes to avoid breaking linkages among Law – Documents – Processes – Events.</li>
+                  <li>ID naming should prioritize:
+                    <ul>
+                      <li>Short, memorable, and logical (FORM, DOMAIN, THEME…).</li>
+                      <li>Not tied to personal names or obscure internal jargon.</li>
+                    </ul>
+                  </li>
+                  <li>Each object (legal instrument, document, process, event…) has <b>one unique code</b> throughout the entire system.</li>
+                </ol>
+              </div>
+
+              <div class="section" id="dict-iv-en">
+                <h3>IV. RELATIONSHIP AXES</h3>
+                <p>Axis codes are used to assign each object to one or multiple relationship groups.</p>
+                <ul>
+                  <li><b>AX-SUP – Supervisory / Regulatory</b><br/>Supervision and state management; Stock Exchanges, VSDC, SBV, Tax, Labor – Social Insurance, inspection – audit,…</li>
+                  <li><b>AX-CON – Contractual</b><br/>Contracts with clients, suppliers, partners, banks, advisory firms,…</li>
+                  <li><b>AX-EMP – Employment</b><br/>Employment relationship: recruitment, labor contracts, discipline, compensation & benefits, social insurance,…</li>
+                  <li><b>AX-SRV – Service-Based / Outsourced</b><br/>Outsourced services: IT, archiving, call center, maintenance, cleaning, security, advisory,…</li>
+                  <li><b>AX-COM – Commercial / Financial</b><br/>Commercial and financial transactions; credit, guarantees, insurance, sale and purchase of goods/services,…</li>
+                  <li><b>AX-GOV – Shareholder / Governance</b><br/>Shareholders, General Meeting of Shareholders (GMS), Board of Directors (BOD), Supervisory Board, Charter, corporate governance rules, company-level internal policies.</li>
+                </ul>
+              </div>
+
+              <div class="section" id="dict-v-en">
+                <h3>V. OBJECT GROUPS &amp; COMMON PREFIXES</h3>
+                <p>Applied to the entire Legal Directory Tree.</p>
+                <ol>
+                  <li><b>ST-xxxx – Stakeholder</b>
+                    <ul>
+                      <li>Authorities, organizations, and related parties <b>external</b> to the Company.</li>
+                      <li>Examples: Ministries, Departments, SSC, Stock Exchanges, VSDC, SBV, Tax, Social Insurance, banks, auditors, major shareholders, special client groups,…</li>
+                    </ul>
+                  </li>
+                  <li><b>LB-xxxx – Legal Basis</b>
+                    <ul>
+                      <li>Legal instruments/rules/regulations as basis: Laws, Decrees, Circulars, Rules, Regulations of regulators and self-regulatory organizations,…</li>
+                    </ul>
+                  </li>
+                  <li><b>DOC-xxxx – Document</b>
+                    <ul>
+                      <li>Types of dossiers, records, reports, disclosures, forms… (document categories, not individual files).</li>
+                    </ul>
+                  </li>
+                  <li><b>PR-xxxx – Process</b>
+                    <ul>
+                      <li>Internal procedures/SOPs: company-level, operational, IT, support,…</li>
+                    </ul>
+                  </li>
+                  <li><b>EV-xxxx – Event</b>
+                    <ul>
+                      <li>Key legal/business events: charter capital increase, head office change, legal representative change, addition of securities business lines, new product development, sanctions, M&amp;A, major IT incidents,…</li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="section" id="dict-vi-en">
+                <h3>VI. DETAILED CODING RULES</h3>
+
+                <div class="hr"></div>
+
+                <p><b>1. ST – STAKEHOLDERS</b></p>
+                <p><b>Code structure:</b></p>
+                <div class="code">ST-[ABBR]</div>
+                <ul>
+                  <li><b>ABBR:</b> stable abbreviation of the authority/organization name.</li>
+                </ul>
+                <p><b>Examples (supervisory/regulatory):</b></p>
+                <ul>
+                  <li>ST-MOF – Ministry of Finance</li>
+                  <li>ST-SSC – State Securities Commission</li>
+                  <li>ST-VNX – Vietnam Stock Exchange</li>
+                  <li>ST-HOSE – Ho Chi Minh City Stock Exchange</li>
+                  <li>ST-HNX – Hanoi Stock Exchange</li>
+                  <li>ST-VSDC – Vietnam Securities Depository and Clearing Corporation</li>
+                  <li>ST-GDT – General Department of Taxation</li>
+                  <li>ST-TAX-LOCAL – Local Tax Department</li>
+                  <li>ST-SBV – State Bank of Vietnam</li>
+                  <li>ST-SBV-AML – SBV AML focal unit</li>
+                  <li>ST-BHXH-LOCAL – Local Social Insurance Agency</li>
+                </ul>
+                <p><b>Examples (other relationships):</b></p>
+                <ul>
+                  <li>ST-EXT-AUDIT – Independent audit firm</li>
+                  <li>ST-MAJORSHARE – Major shareholder</li>
+                  <li>ST-KEYCLIENT-A – Key client group A</li>
+                </ul>
+
+                <div class="hr"></div>
+
+                <p><b>2. LB – LEGAL BASIS</b></p>
+                <p><b>Code structure:</b></p>
+                <div class="code">LB-[FORM]-[DOMAIN]-[SHORT]</div>
+                <ul>
+                  <li><b>FORM</b> – instrument type:
+                    <ul>
+                      <li>LAW – Law, Code</li>
+                      <li>DEC – Decree</li>
+                      <li>CIR – Circular</li>
+                      <li>REG – Rules, Regulations, Guidelines (of SSC, Exchanges, VSDC, SBV, parent group,…)</li>
+                    </ul>
+                  </li>
+                  <li><b>DOMAIN</b> – primary legal domain:
+                    <ul>
+                      <li>SEC – Securities</li>
+                      <li>ENT – Enterprise/Company</li>
+                      <li>INV – Investment</li>
+                      <li>AML – Anti-money laundering</li>
+                      <li>TAX – Tax / tax administration</li>
+                      <li>LABOR – Labor</li>
+                      <li>SOCIAL – Social insurance, health insurance, unemployment insurance</li>
+                      <li>SBV – Banking, credit institutions</li>
+                      <li>CIVIL – Civil, civil contracts</li>
+                      <li>COM – Commercial (general)</li>
+                      <li>OTHER – Other cases</li>
+                    </ul>
+                  </li>
+                  <li><b>SHORT</b> – reference number or keyword:
+                    <ul>
+                      <li>May be a document number (155, 156, 68, 119, …) or a keyword (DISC, FIRM, DEPOSIT, LIST,…).</li>
+                    </ul>
+                  </li>
+                </ul>
+                <p><b>Examples:</b></p>
+                <ul>
+                  <li>LB-LAW-SEC – Securities Law</li>
+                  <li>LB-DEC-SEC-155 – Decree 155/2020/ND-CP (guiding Securities Law)</li>
+                  <li>LB-DEC-SEC-156 – Decree 156/2020/ND-CP (administrative sanctions in securities)</li>
+                  <li>LB-CIR-SEC-DISC – Circular on information disclosure in the securities market</li>
+                  <li>LB-CIR-SEC-FIRM – Circular on organization and operation of securities companies</li>
+                  <li>LB-CIR-SEC-DEPOSIT – Circular on registration, depository, clearing, and settlement of securities</li>
+                  <li>LB-REG-HOSE-LIST – HOSE listing/trading rules</li>
+                  <li>LB-REG-VSDC-MEM – VSDC membership rules</li>
+                  <li>LB-LAW-ENT – Enterprise Law</li>
+                  <li>LB-LAW-LABOR – Labor Code</li>
+                  <li>LB-LAW-AML – Anti-Money Laundering Law</li>
+                  <li>LB-DEC-TAX – Decree on tax administration</li>
+                </ul>
+
+                <div class="hr"></div>
+
+                <p><b>3. DOC – DOCUMENTS</b></p>
+                <p><b>Code structure:</b></p>
+                <div class="code">DOC-[DOMAIN]-[DETAIL or NN]</div>
+                <ul>
+                  <li><b>DOMAIN</b> – document group:
+                    <ul>
+                      <li>ENT – Enterprise registration</li>
+                      <li>SEC – Securities licenses/approvals</li>
+                      <li>MEM – Membership agreements (HOSE, HNX, VSDC, settlement banks,…)</li>
+                      <li>DISC – Information disclosure</li>
+                      <li>REP – Reporting (periodic, ad-hoc)</li>
+                      <li>INSP – Inspection/examination</li>
+                      <li>SANC – Sanctions and remedial actions</li>
+                      <li>AML – AML documents/approvals/registrations</li>
+                      <li>TAX – Tax dossiers</li>
+                      <li>LABOR – Labor dossiers</li>
+                      <li>BHXH – Social insurance/health insurance/unemployment insurance dossiers</li>
+                      <li>CLIENT – Client dossiers and contracts</li>
+                      <li>GOV – Corporate governance dossiers (Charter, BOD rules, governance rules,…)</li>
+                      <li>HR – Personnel dossiers (labor contracts, decisions, assessments,…)</li>
+                      <li>FIN – Finance/credit/guarantee/insurance dossiers,…</li>
+                      <li>IT – Technical/IT dossiers (SLA, DRP, BCP, system acceptance minutes,…)</li>
+                    </ul>
+                  </li>
+                  <li><b>DETAIL or NN</b> – short description or sequence number.</li>
+                </ul>
+                <p><b>Examples:</b></p>
+                <ul>
+                  <li>DOC-ENT-ERC – Enterprise Registration Certificate (ERC) and amendments dossier</li>
+                  <li>DOC-SEC-LIC-MAIN – License for establishment and operation of a securities company</li>
+                  <li>DOC-SEC-LIC-BIZ – Dossier for approval of each securities business line</li>
+                  <li>DOC-MEM-HOSE – Membership agreement with HOSE</li>
+                  <li>DOC-MEM-VSDC – Membership agreement with VSDC</li>
+                  <li>DOC-DISC-REGULAR – Periodic disclosure package</li>
+                  <li>DOC-DISC-ADHOC – Ad-hoc disclosure</li>
+                  <li>DOC-REP-SSC-PER – Periodic reporting package to SSC</li>
+                  <li>DOC-INSP-DEC – Inspection/examination decision</li>
+                  <li>DOC-SANC-DEC – Administrative sanction decision</li>
+                  <li>DOC-AML-REGISTER – AML focal point registration dossier</li>
+                  <li>DOC-TAX-DECL – Tax declaration/finalization dossier</li>
+                  <li>DOC-BHXH-REGISTER – Social insurance/health insurance/unemployment insurance participation registration dossier</li>
+                  <li>DOC-GOV-CHARTER – Company charter</li>
+                  <li>DOC-GOV-BOD-RULE – Board of Directors’ rules of operation</li>
+                  <li>DOC-CLIENT-MASTER – Master securities service contract with clients</li>
+                  <li>DOC-FIN-LOAN-MASTER – Master credit facility agreement with banks</li>
+                </ul>
+
+                <div class="hr"></div>
+
+                <p><b>4. PR – PROCESSES</b></p>
+                <p><b>Code structure:</b></p>
+                <div class="code">PR-[DOMAIN]-[NN]</div>
+                <ul>
+                  <li><b>DOMAIN</b> – process group:
+                    <ul>
+                      <li>DISC – Disclosure</li>
+                      <li>REP – Reporting</li>
+                      <li>AML – KYC/AML/suspicious transaction monitoring</li>
+                      <li>AC – Accounts (open/change/close/freeze,…)</li>
+                      <li>TRADING – Cash securities trading</li>
+                      <li>DEP – Depository, clearing, settlement</li>
+                      <li>DER – Derivatives</li>
+                      <li>BOND – Bonds</li>
+                      <li>NEWBIZ – Approval and operation of new products/services</li>
+                      <li>IT – IT (access provisioning, change, incident, BCP/DRP,…)</li>
+                      <li>INSP – Inspection/examination</li>
+                      <li>SANC – Remediation after sanctions</li>
+                      <li>HR – Human resources (recruitment, assessment, discipline, termination,…)</li>
+                      <li>LABOR – Employment relations and labor disputes</li>
+                      <li>GOV – Corporate governance (GMS, BOD, Supervisory Board,…)</li>
+                      <li>TAX – Tax processes</li>
+                      <li>FIN – Finance, credit, guarantees,…</li>
+                      <li>CTR – Contract process (drafting, review, approval, signing, filing, renewal,…)</li>
+                    </ul>
+                  </li>
+                  <li><b>NN</b> – sequence number (01, 02, 03,…).</li>
+                </ul>
+                <p><b>Examples:</b></p>
+                <ul>
+                  <li>PR-DISC-01 – Securities market disclosure procedure</li>
+                  <li>PR-REP-SSC-01 – Periodic reporting procedure to SSC</li>
+                  <li>PR-AC-OPEN-01 – Securities trading account opening procedure</li>
+                  <li>PR-DEP-SETTLE-01 – Settlement procedure with VSDC</li>
+                  <li>PR-DER-AC-01 – Derivatives account opening procedure</li>
+                  <li>PR-RISK-NEWBIZ-01 – New product/service approval procedure</li>
+                  <li>PR-IT-CHANGE-01 – Trading system change management procedure</li>
+                  <li>PR-IT-INCIDENT-01 – IT incident handling procedure affecting trading</li>
+                  <li>PR-INSP-COORD-01 – Procedure for coordinating inspections/examinations</li>
+                  <li>PR-SANC-REMEDY-01 – Procedure for remediation planning and execution after sanctions</li>
+                  <li>PR-CTR-REVIEW-01 – Contract review procedure</li>
+                  <li>PR-GOV-GM-01 – GMS organization procedure</li>
+                  <li>PR-HR-RECRUIT-01 – Recruitment procedure</li>
+                </ul>
+
+                <div class="hr"></div>
+
+                <p><b>5. EV – EVENTS</b></p>
+                <p><b>Code structure:</b></p>
+                <div class="code">EV-[THEME]-[SHORT]</div>
+                <ul>
+                  <li><b>THEME</b> – event theme:
+                    <ul>
+                      <li>CAP – Capital</li>
+                      <li>HQ – Head office</li>
+                      <li>REP – Legal representative/CEO (General Director)</li>
+                      <li>BIZ – Business line</li>
+                      <li>PROD – Product/service</li>
+                      <li>SANC – Inspection/sanctions/conclusion of examination</li>
+                      <li>GOV – Governance/shareholders</li>
+                      <li>MNA – M&amp;A, transfer, restructuring</li>
+                      <li>ITINC – Major IT incident</li>
+                      <li>DISPUTE – Disputes (clients, labor, partners,…)</li>
+                    </ul>
+                  </li>
+                  <li><b>SHORT</b> – additional descriptor: INC (increase), CHANGE, NEW,…</li>
+                </ul>
+                <p><b>Examples:</b></p>
+                <ul>
+                  <li>EV-CAP-INC – Charter capital increase</li>
+                  <li>EV-HQ-CHANGE – Head office change</li>
+                  <li>EV-REP-CHANGE – Legal representative/CEO change</li>
+                  <li>EV-BIZ-ADD – Addition of securities business line</li>
+                  <li>EV-PROD-NEW – Launch of new investment product/service</li>
+                  <li>EV-SANC – Sanctioned / inspection conclusion</li>
+                  <li>EV-GOV-GM – Annual/extraordinary GMS</li>
+                  <li>EV-MNA-DEAL – Execution of an M&amp;A transaction</li>
+                  <li>EV-ITINC-OUTAGE – Major trading system outage</li>
+                </ul>
+              </div>
+
+              <div class="section" id="dict-vii-en">
+                <h3>VII. LINKAGE “BASIS: [LB-…]” IN DOC &amp; PR</h3>
+                <ol>
+                  <li>Each <b>Document (DOC)</b> and <b>Process (PR)</b> must specify its <b>legal basis</b> using the standard sentence below:</li>
+                </ol>
+                <div class="quote"><b>Basis:</b> [LB-xxx], [LB-yyy], …</div>
+                <ol start="2">
+                  <li>The list of [LB-xxx] must match the LB codes defined in this dictionary.</li>
+                  <li>Purpose:
+                    <ul>
+                      <li>Enable backward tracing of obligations: from <b>Law/Decree/Circular (LB)</b> → related <b>documents/processes/events</b>.</li>
+                      <li>Support impact checking: when an LB is amended → quickly list DOC/PR/EV requiring review and update.</li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="section" id="dict-viii-en">
+                <h3>VIII. MANAGEMENT ATTRIBUTES &amp; MAPPING (COMMON APPLICATION)</h3>
+                <p>The following attributes apply to every object in the Legal Directory Tree when entered into a data table (Excel/DB).</p>
+
+                <p><b>1. Standard attribute list</b></p>
+
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>FIELD</th>
+                      <th>DESCRIPTION / STANDARD VALUES</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><b>OBJECT_TYPE</b></td>
+                      <td>Object type: LB / DOC / PR / EV / ST</td>
+                    </tr>
+                    <tr>
+                      <td><b>OBJECT_ID</b></td>
+                      <td>ID code according to the coding rules (e.g., LB-CIR-SEC-DISC, DOC-DISC-ADHOC, PR-DISC-01, EV-CAP-INC,…)</td>
+                    </tr>
+                    <tr>
+                      <td><b>OBJECT_NAME_VI</b></td>
+                      <td>Full Vietnamese name of the object</td>
+                    </tr>
+                    <tr>
+                      <td><b>OBJECT_NAME_EN</b></td>
+                      <td>Corresponding English name (if the company applies bilingual naming)</td>
+                    </tr>
+                    <tr>
+                      <td><b>AXIS</b></td>
+                      <td>Applicable relationship axis/axes. Values: AX-SUP, AX-CON, AX-EMP, AX-SRV, AX-COM, AX-GOV. If multiple axes apply, use: “AX-SUP; AX-GOV”.</td>
+                    </tr>
+                    <tr>
+                      <td><b>REQ_TYPE</b></td>
+                      <td>
+                        Requirement type (mainly for DOC and PR). Standard values:
+                        <ul>
+                          <li><b>REQ-L</b> – Mandatory by law/regulation (Law, Decree, Circular, official rules)</li>
+                          <li><b>REQ-R</b> – Mandatory by regulator/partner requirements (SSC, Exchanges, VSDC, SBV, banks, auditors, strategic partners,…)</li>
+                          <li><b>REQ-I</b> – Internal requirement, not mandated by law but needed for operations/governance</li>
+                          <li><b>REQ-B</b> – Best practice/industry standard, recommended but not mandatory</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><b>STATUS</b></td>
+                      <td>
+                        Current status of the Company with respect to the object. Standard values:
+                        <ul>
+                          <li><b>STA-HAVE</b> – Available and in use; compliant with current requirements</li>
+                          <li><b>STA-PARTIAL</b> – Available but incomplete (scope gaps, not updated to new laws, missing critical components…)</li>
+                          <li><b>STA-MISS</b> – Not available (if REQ-L or REQ-R → compliance gap)</li>
+                          <li><b>STA-OBSOLETE</b> – Available but outdated/not suitable; needs amendment or repeal</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><b>OWNER</b></td>
+                      <td>Owning/responsible unit (e.g., LEGAL, COMPLIANCE, RISK, HR, FINANCE, TRADING, IT, BACKOFFICE, BOARD SECRETARY,…)</td>
+                    </tr>
+                    <tr>
+                      <td><b>LB_LIST</b></td>
+                      <td>List of legal bases. Must match the “Basis: …” line in DOC/PR. Example: <span class="code">[LB-LAW-SEC]; [LB-DEC-SEC-155]; [LB-CIR-SEC-DISC]</span></td>
+                    </tr>
+                    <tr>
+                      <td><b>FREQUENCY</b></td>
+                      <td>
+                        Execution frequency (especially for reporting/disclosure DOC/PR or periodic procedures). Suggested values:
+                        <ul>
+                          <li>ONCE (one-time upon event)</li>
+                          <li>ADHOC (as requested)</li>
+                          <li>DAILY / WEEKLY / MONTHLY / QUARTERLY / YEARLY</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><b>NOTE</b></td>
+                      <td>Additional notes: risks, amendment plan, links to other systems,…</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="section" id="dict-ix-en">
+                <h3>IX. USING THE DICTIONARY IN PRACTICE</h3>
+                <ol>
+                  <li>When creating or reviewing <b>legal instruments, documents, processes, events</b> in the Legal Directory Tree:
+                    <ul>
+                      <li>Mandatory fields: <b>OBJECT_TYPE, OBJECT_ID, OBJECT_NAME_VI, AXIS</b>.</li>
+                      <li>For DOC/PR: additionally mandatory <b>REQ_TYPE, STATUS, LB_LIST</b>.</li>
+                    </ul>
+                  </li>
+                  <li>When assessing compliance against legal requirements:
+                    <ul>
+                      <li>Filter rows where <b>REQ_TYPE ∈ {REQ-L, REQ-R}</b> and <b>STATUS ∈ {STA-MISS, STA-PARTIAL}</b> → obtain the list of compliance gaps to be addressed.</li>
+                    </ul>
+                  </li>
+                  <li>When a legal basis (LB) is amended or newly issued:
+                    <ul>
+                      <li>Search by <b>OBJECT_ID = LB-…</b>;</li>
+                      <li>Use <b>LB_LIST</b> to trace all related <b>DOC/PR/EV</b> requiring review and update.</li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- SIDEBAR TAB 1 -->
+          <div class="card sidebar">
+            <h2>
+              <span data-lang="vi">Mục lục nhanh (Tab 1)</span>
+              <span data-lang="en" hidden>Quick index (Tab 1)</span>
+            </h2>
+            <div class="small">
+              <span data-lang="vi">Tìm nhanh theo ID. Gợi ý: nhập mã rồi Enter để highlight (VD: LB-CIR-SEC-DISC).</span>
+              <span data-lang="en" hidden>Quick ID lookup. Tip: enter a code and press Enter to highlight (e.g., LB-CIR-SEC-DISC).</span>
+            </div>
+
+            <div class="search">
+              <input id="searchInput" />
+              <span class="hint" id="searchHint"></span>
+            </div>
+
+            <div class="toc" id="tocDict">
+              <a href="#dict-i"><span data-lang="vi">I. Mục đích</span><span data-lang="en" hidden>I. Purpose</span></a>
+              <a href="#dict-ii"><span data-lang="vi">II. Phạm vi áp dụng</span><span data-lang="en" hidden>II. Scope of application</span></a>
+              <a href="#dict-iii"><span data-lang="vi">III. Nguyên tắc chung</span><span data-lang="en" hidden>III. General principles</span></a>
+              <a href="#dict-iv"><span data-lang="vi">IV. Trục quan hệ (AX)</span><span data-lang="en" hidden>IV. Relationship axes (AX)</span></a>
+              <a href="#dict-v"><span data-lang="vi">V. Nhóm đối tượng &amp; tiền tố</span><span data-lang="en" hidden>V. Object groups &amp; prefixes</span></a>
+              <a href="#dict-vi"><span data-lang="vi">VI. Quy tắc đặt mã</span><span data-lang="en" hidden>VI. Coding rules</span></a>
+              <a href="#dict-vii"><span data-lang="vi">VII. “Căn cứ: [LB-…]”</span><span data-lang="en" hidden>VII. “Basis: [LB-…]”</span></a>
+              <a href="#dict-viii"><span data-lang="vi">VIII. Thuộc tính mapping</span><span data-lang="en" hidden>VIII. Mapping attributes</span></a>
+              <a href="#dict-ix"><span data-lang="vi">IX. Cách sử dụng</span><span data-lang="en" hidden>IX. How to use</span></a>
+            </div>
+
+            <details open>
+              <summary>
+                <span data-lang="vi">Quick checks khi rà soát</span>
+                <span data-lang="en" hidden>Quick checks for review</span>
+              </summary>
+              <div class="small">
+                <ul>
+                  <li>
+                    <span data-lang="vi"><b>DOC/PR</b> luôn có <b>REQ_TYPE</b>, <b>STATUS</b>, <b>LB_LIST</b>.</span>
+                    <span data-lang="en" hidden><b>DOC/PR</b> always include <b>REQ_TYPE</b>, <b>STATUS</b>, <b>LB_LIST</b>.</span>
+                  </li>
+                  <li>
+                    <span data-lang="vi">Trường <b>AXIS</b> được gán đúng 1 hoặc nhiều trục (ngăn chồng chéo).</span>
+                    <span data-lang="en" hidden>The <b>AXIS</b> field is assigned correctly to one or multiple axes (to prevent overlaps).</span>
+                  </li>
+                  <li>
+                    <span data-lang="vi">Mã <b>LB</b> dùng trong LB_LIST phải tồn tại trong hệ LB.</span>
+                    <span data-lang="en" hidden><b>LB</b> codes used in LB_LIST must exist in the LB set.</span>
+                  </li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2 -->
+      <section id="panelGuide" role="tabpanel" aria-labelledby="tabGuide" class="hide">
+        <div class="grid">
+          <div class="card">
+            <!-- VI -->
+            <div data-lang="vi">
+              <h2>HƯỚNG DẪN CÁCH ĐỌC SƠ ĐỒ LEGAL DIRECTORY TREE</h2>
+              <div class="muted">
+                Hướng dẫn cách đọc cấu trúc node và truy vết liên kết giữa ST – LB – DOC – PR – EV trên sơ đồ.
+              </div>
+
+              <div class="section" id="guide-1">
+                <h3>1. Mục tiêu của sơ đồ Legal Directory Tree</h3>
+                <p>Sơ đồ Legal Directory Tree được xây dựng với hai mục tiêu chính:</p>
+                <ol>
+                  <li><b>Cho người đọc:</b>
+                    <ul>
+                      <li>Nhìn nhanh được <b>toàn cảnh nghĩa vụ pháp lý</b> của Công ty theo từng nhóm quan hệ (giám sát, hợp đồng, lao động, dịch vụ thuê ngoài, thương mại/tài chính, cổ đông/quản trị).</li>
+                      <li>Khi có <b>một sự kiện</b> hoặc <b>một văn bản pháp luật thay đổi</b>, có thể <b>biết ngay cần làm việc với ai, chuẩn bị hồ sơ gì, kích hoạt quy trình nào.</b></li>
+                    </ul>
+                  </li>
+                  <li><b>Cho hệ thống/AI (về sau):</b>
+                    <ul>
+                      <li>Sơ đồ gắn mã chuẩn (ST, LB, DOC, PR, EV) để đưa vào bảng dữ liệu, giúp hệ thống/AI trả lời các câu hỏi về tác động pháp lý và khoảng trống tuân thủ.</li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="section" id="guide-2">
+                <h3>2. Cấu trúc tổng thể của sơ đồ</h3>
+                <p>Mỗi sơ đồ/mind map trong Legal Directory Tree sẽ xoay quanh một trong 6 <b>trục quan hệ</b>:</p>
+                <ul>
+                  <li><b>AX-SUP:</b> Giám sát/Quy định (Supervisory / Regulatory)</li>
+                  <li><b>AX-CON:</b> Hợp đồng (Contractual)</li>
+                  <li><b>AX-EMP:</b> Lao động (Employment)</li>
+                  <li><b>AX-SRV:</b> Dịch vụ/Thuê ngoài (Service-Based / Outsourced)</li>
+                  <li><b>AX-COM:</b> Thương mại/Tài chính (Commercial / Financial)</li>
+                  <li><b>AX-GOV:</b> Cổ đông/Quản trị (Shareholder / Governance)</li>
+                </ul>
+                <p>Trong mỗi trục, các node được chia thành 5 lớp thống nhất:</p>
+                <ul>
+                  <li><b>ST-xxxx</b> – Stakeholder: cơ quan/bên ngoài quản lý hoặc làm việc trực tiếp.</li>
+                  <li><b>LB-xxxx</b> – Legal Basis: Luật, Nghị định, Thông tư, Quy chế làm căn cứ.</li>
+                  <li><b>DOC-xxxx</b> – Document: loại hồ sơ, báo cáo, công bố, hợp đồng… mà Công ty phải có.</li>
+                  <li><b>PR-xxxx</b> – Process: quy trình nội bộ để thực hiện nghĩa vụ.</li>
+                  <li><b>EV-xxxx</b> – Event: sự kiện pháp lý/kinh doanh quan trọng.</li>
+                </ul>
+                <p>Chỉ cần nhìn <b>tiền tố</b> là biết ngay loại node: ST / LB / DOC / PR / EV.</p>
+              </div>
+
+              <div class="section" id="guide-3">
+                <h3>3. Cách đọc theo từng trường hợp sử dụng</h3>
+
+                <p><b>3.1. Khi có một sự kiện (Event) – ví dụ tăng vốn, đổi trụ sở</b></p>
+                <p>Mỗi sơ đồ <b>EV-…</b> luôn được chia thành 4 cụm:</p>
+                <ol>
+                  <li><b>Cơ sở pháp lý liên quan</b> → liệt kê các <b>LB-xxxx</b></li>
+                  <li><b>Cơ quan / Stakeholders liên quan</b> → liệt kê các <b>ST-xxxx</b></li>
+                  <li><b>Tài liệu phải lập / cập nhật</b> → liệt kê các <b>DOC-xxxx</b></li>
+                  <li><b>Quy trình nội bộ cần kích hoạt / cập nhật</b> → liệt kê các <b>PR-xxxx</b></li>
+                </ol>
+
+                <div class="hr"></div>
+
+                <p><b>3.2. Khi một văn bản pháp luật (LB) sửa đổi hoặc ban hành mới</b></p>
+                <p>Trên sơ đồ, mỗi <b>Document (DOC)</b> và mỗi <b>Process (PR)</b> đều có một dòng chuẩn:</p>
+                <div class="quote"><b>Căn cứ:</b> [LB-xxx], [LB-yyy], …</div>
+                <p>Điều này có 2 tác dụng:</p>
+                <ol>
+                  <li><b>Từ một LB → tìm ra các Event và tài liệu/quy trình liên quan:</b>
+                    <ul>
+                      <li>Bước 1: Dùng chức năng search trong Whimsical, tìm mã <b>LB-…</b> (ví dụ <b>LB-CIR-SEC-DISC</b>).</li>
+                      <li>Bước 2: Quan sát nơi mã LB đó xuất hiện:
+                        <ul>
+                          <li>Trong cụm “Cơ sở pháp lý liên quan” của các <b>EV-…</b></li>
+                          <li>Trong dòng “Căn cứ: …” dưới các <b>DOC-…</b> và <b>PR-…</b></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                  <li><b>Đánh giá tác động của một thay đổi pháp lý:</b>
+                    <ul>
+                      <li>Nếu một Luật/Nghị định/Thông tư thay đổi, tra theo mã LB đó trên sơ đồ để thấy các nhóm EV, loại DOC, và PR cần rà soát, cập nhật.</li>
+                    </ul>
+                  </li>
+                </ol>
+
+                <div class="hr"></div>
+
+                <p><b>3.3. Khi muốn hiểu một quy trình (PR) hoặc tài liệu (DOC) cụ thể</b></p>
+                <ul>
+                  <li>Chọn node <b>DOC-…</b> hoặc <b>PR-…</b> trên sơ đồ.</li>
+                  <li>Node đó cung cấp tối thiểu 3 thông tin:
+                    <ol>
+                      <li><b>Tên và mã</b> (phân biệt rõ loại tài liệu/quy trình trong toàn hệ thống).</li>
+                      <li><b>Thuộc trục quan hệ nào</b> (AX-SUP/AX-CON/AX-EMP/AX-SRV/AX-COM/AX-GOV).</li>
+                      <li><b>Dòng “Căn cứ: …”</b> (cho biết quy trình/tài liệu này dựa vào LB nào; từ đó truy ra các nghĩa vụ liên quan).</li>
+                    </ol>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="section" id="guide-4">
+                <h3>4. Nhìn màu sắc / ký hiệu để nhận diện “thiếu – đủ – nội bộ – do luật”</h3>
+                <p>Sơ đồ có thể sử dụng màu sắc hoặc nhãn ngắn (tag) để xem nhanh:</p>
+                <p><b>4.1. Theo nguồn gốc yêu cầu (REQ_TYPE)</b></p>
+                <ul>
+                  <li><b>[L]</b> – Bắt buộc theo luật/quy định (REQ-L)</li>
+                  <li><b>[R]</b> – Bắt buộc theo yêu cầu cơ quan/đối tác (REQ-R)</li>
+                  <li><b>[I]</b> – Văn bản/quy trình nội bộ (REQ-I)</li>
+                  <li><b>[B]</b> – Best practice (REQ-B)</li>
+                </ul>
+                <p><b>4.2. Theo tình trạng hiện tại (STATUS)</b></p>
+                <ul>
+                  <li><b>[OK]</b> hoặc màu xanh – Đã có &amp; phù hợp (STA-HAVE)</li>
+                  <li><b>[PART]</b> hoặc màu vàng – Có nhưng chưa đầy đủ (STA-PARTIAL)</li>
+                  <li><b>[MISS]</b> hoặc màu đỏ – Chưa có (STA-MISS)</li>
+                  <li><b>[OBS]</b> hoặc màu xám – Có nhưng lỗi thời (STA-OBSOLETE)</li>
+                </ul>
+                <p>Nếu áp dụng cách đánh dấu này, có thể nhìn ra chỗ nào là yêu cầu bắt buộc theo luật mà còn thiếu hoặc chưa đầy đủ, và phân biệt phần nội bộ chủ động thiết kế.</p>
+              </div>
+
+              <div class="section" id="guide-5">
+                <h3>5. Tóm tắt cách sử dụng</h3>
+                <ol>
+                  <li><b>Muốn biết “một sự kiện thì cần làm gì?”</b> → Mở sơ đồ Event tương ứng (EV-…), đọc 4 cụm: LB, ST, DOC, PR.</li>
+                  <li><b>Muốn biết “một văn bản luật thay đổi sẽ ảnh hưởng tới những gì?”</b> → Search mã LB-… trên sơ đồ → xem nơi LB xuất hiện trong EV và trong dòng “Căn cứ: …” của DOC/PR.</li>
+                  <li><b>Muốn biết “quy trình/tài liệu này dựa vào luật nào và nằm trong bức tranh nào?”</b> → Xem node PR-…/DOC-… → đọc “Căn cứ: [LB-…]” và các mối liên hệ xung quanh.</li>
+                  <li><b>Muốn thấy nhanh “chỗ nào là gap tuân thủ”</b> → Nhìn nhãn [OK]/[PART]/[MISS]/[OBS] nếu đã được gắn trên node.</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- EN -->
+            <div data-lang="en" hidden>
+              <h2>USER GUIDE — HOW TO READ LEGAL DIRECTORY TREE DIAGRAMS</h2>
+              <div class="muted">
+                Instructions on how to read the node structure and trace linkages among ST – LB – DOC – PR – EV on the diagrams.
+              </div>
+
+              <div class="section" id="guide-1-en">
+                <h3>1. Objectives of the Legal Directory Tree diagrams</h3>
+                <p>The Legal Directory Tree diagrams are developed with two main objectives:</p>
+                <ol>
+                  <li><b>For readers:</b>
+                    <ul>
+                      <li>Quickly grasp the <b>overall legal obligations</b> of the Company by relationship groups (supervisory, contractual, employment, outsourced services, commercial/financial, shareholder/governance).</li>
+                      <li>When there is <b>an event</b> or <b>a legal instrument changes</b>, it is possible to <b>immediately identify who to work with, what dossiers to prepare, and which procedures to trigger.</b></li>
+                    </ul>
+                  </li>
+                  <li><b>For systems/AI (later):</b>
+                    <ul>
+                      <li>The diagrams use standard codes (ST, LB, DOC, PR, EV) to feed into data tables, enabling systems/AI to answer questions about legal impacts and compliance gaps.</li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="section" id="guide-2-en">
+                <h3>2. Overall structure of the diagrams</h3>
+                <p>Each diagram/mind map in the Legal Directory Tree revolves around one of the 6 <b>relationship axes</b>:</p>
+                <ul>
+                  <li><b>AX-SUP:</b> Supervisory / Regulatory</li>
+                  <li><b>AX-CON:</b> Contractual</li>
+                  <li><b>AX-EMP:</b> Employment</li>
+                  <li><b>AX-SRV:</b> Service-Based / Outsourced</li>
+                  <li><b>AX-COM:</b> Commercial / Financial</li>
+                  <li><b>AX-GOV:</b> Shareholder / Governance</li>
+                </ul>
+                <p>Within each axis, nodes are organized into 5 standardized layers:</p>
+                <ul>
+                  <li><b>ST-xxxx</b> – Stakeholder: authorities/parties that supervise or work directly with the Company.</li>
+                  <li><b>LB-xxxx</b> – Legal Basis: Laws, Decrees, Circulars, Rules as legal bases.</li>
+                  <li><b>DOC-xxxx</b> – Document: dossier/report/disclosure/contract categories the Company must maintain.</li>
+                  <li><b>PR-xxxx</b> – Process: internal procedures to execute obligations.</li>
+                  <li><b>EV-xxxx</b> – Event: key legal/business events.</li>
+                </ul>
+                <p>By looking at the <b>prefix</b>, the node type is identified: ST / LB / DOC / PR / EV.</p>
+              </div>
+
+              <div class="section" id="guide-3-en">
+                <h3>3. How to read by use case</h3>
+
+                <p><b>3.1. When an event occurs (Event) – e.g., capital increase, head office change</b></p>
+                <p>Each <b>EV-…</b> diagram is always divided into 4 clusters:</p>
+                <ol>
+                  <li><b>Relevant legal basis</b> → list of <b>LB-xxxx</b></li>
+                  <li><b>Relevant stakeholders</b> → list of <b>ST-xxxx</b></li>
+                  <li><b>Dossiers to prepare / update</b> → list of <b>DOC-xxxx</b></li>
+                  <li><b>Internal procedures to trigger / update</b> → list of <b>PR-xxxx</b></li>
+                </ol>
+
+                <div class="hr"></div>
+
+                <p><b>3.2. When a legal basis (LB) is amended or newly issued</b></p>
+                <p>On the diagrams, each <b>Document (DOC)</b> and each <b>Process (PR)</b> includes a standard line:</p>
+                <div class="quote"><b>Basis:</b> [LB-xxx], [LB-yyy], …</div>
+                <p>This provides 2 uses:</p>
+                <ol>
+                  <li><b>From an LB → identify related Events and documents/processes:</b>
+                    <ul>
+                      <li>Step 1: Use Whimsical search and find the <b>LB-…</b> code (e.g., <b>LB-CIR-SEC-DISC</b>).</li>
+                      <li>Step 2: Observe where the LB code appears:
+                        <ul>
+                          <li>In the “Relevant legal basis” cluster of <b>EV-…</b></li>
+                          <li>In the “Basis: …” line under <b>DOC-…</b> and <b>PR-…</b></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                  <li><b>Assess the impact of a legal change:</b>
+                    <ul>
+                      <li>If a Law/Decree/Circular changes, search by that LB code to see which EV groups, DOC types, and PR require review and update.</li>
+                    </ul>
+                  </li>
+                </ol>
+
+                <div class="hr"></div>
+
+                <p><b>3.3. When you want to understand a specific process (PR) or document (DOC)</b></p>
+                <ul>
+                  <li>Select the <b>DOC-…</b> or <b>PR-…</b> node on the diagram.</li>
+                  <li>That node provides at least 3 pieces of information:
+                    <ol>
+                      <li><b>Name and code</b> (clearly distinguishing the document/process category in the system).</li>
+                      <li><b>Which axis it belongs to</b> (AX-SUP/AX-CON/AX-EMP/AX-SRV/AX-COM/AX-GOV).</li>
+                      <li><b>The “Basis: …” line</b> (showing which LB the document/process is based on, enabling tracing of related obligations).</li>
+                    </ol>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="section" id="guide-4-en">
+                <h3>4. Use colors / labels to identify “missing – available – internal – by law”</h3>
+                <p>The diagrams may use colors or short tags for quick reading:</p>
+                <p><b>4.1. By requirement source (REQ_TYPE)</b></p>
+                <ul>
+                  <li><b>[L]</b> – Mandatory by law/regulation (REQ-L)</li>
+                  <li><b>[R]</b> – Mandatory by regulator/partner requirements (REQ-R)</li>
+                  <li><b>[I]</b> – Internal document/process (REQ-I)</li>
+                  <li><b>[B]</b> – Best practice (REQ-B)</li>
+                </ul>
+                <p><b>4.2. By current status (STATUS)</b></p>
+                <ul>
+                  <li><b>[OK]</b> or green – Available &amp; compliant (STA-HAVE)</li>
+                  <li><b>[PART]</b> or yellow – Available but incomplete (STA-PARTIAL)</li>
+                  <li><b>[MISS]</b> or red – Not available (STA-MISS)</li>
+                  <li><b>[OBS]</b> or gray – Outdated (STA-OBSOLETE)</li>
+                </ul>
+                <p>If these tags are applied, it becomes possible to see which mandatory-by-law items are missing or incomplete, and distinguish internal proactive design items.</p>
+              </div>
+
+              <div class="section" id="guide-5-en">
+                <h3>5. Summary of use</h3>
+                <ol>
+                  <li><b>To know “what to do for an event”</b> → Open the relevant Event diagram (EV-…), and read 4 clusters: LB, ST, DOC, PR.</li>
+                  <li><b>To know “what a legal change impacts”</b> → Search for the LB-… code → review where it appears in EV and in the “Basis: …” line of DOC/PR.</li>
+                  <li><b>To know “which laws a process/document is based on and where it sits”</b> → Check PR-…/DOC-… nodes → read “Basis: [LB-…]” and surrounding links.</li>
+                  <li><b>To quickly see “where compliance gaps are”</b> → Check tags [OK]/[PART]/[MISS]/[OBS] if assigned to nodes.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- SIDEBAR TAB 2 -->
+          <div class="card sidebar">
+            <h2>
+              <span data-lang="vi">Mục lục nhanh (Tab 2)</span>
+              <span data-lang="en" hidden>Quick index (Tab 2)</span>
+            </h2>
+            <div class="small">
+              <span data-lang="vi">Dùng để nhảy nhanh khi đọc. Trong Whimsical, thao tác chuẩn là search theo mã LB / DOC / PR / EV.</span>
+              <span data-lang="en" hidden>Use this to jump quickly while reading. In Whimsical, the standard operation is to search by LB / DOC / PR / EV codes.</span>
+            </div>
+            <div class="toc">
+              <a href="#guide-1"><span data-lang="vi">1. Mục tiêu</span><span data-lang="en" hidden>1. Objectives</span></a>
+              <a href="#guide-2"><span data-lang="vi">2. Cấu trúc tổng thể</span><span data-lang="en" hidden>2. Overall structure</span></a>
+              <a href="#guide-3"><span data-lang="vi">3. Cách đọc theo tình huống</span><span data-lang="en" hidden>3. Reading by use case</span></a>
+              <a href="#guide-4"><span data-lang="vi">4. Màu sắc / ký hiệu</span><span data-lang="en" hidden>4. Colors / labels</span></a>
+              <a href="#guide-5"><span data-lang="vi">5. Tóm tắt</span><span data-lang="en" hidden>5. Summary</span></a>
+            </div>
+
+            <details open>
+              <summary>
+                <span data-lang="vi">Checklist chất lượng sơ đồ</span>
+                <span data-lang="en" hidden>Diagram quality checklist</span>
+              </summary>
+              <div class="small">
+                <ul>
+                  <li>
+                    <span data-lang="vi">DOC/PR có dòng “Căn cứ: [LB-…]”.</span>
+                    <span data-lang="en" hidden>DOC/PR include the “Basis: [LB-…]” line.</span>
+                  </li>
+                  <li>
+                    <span data-lang="vi">Node có ID chuẩn, không trùng tiền tố.</span>
+                    <span data-lang="en" hidden>Nodes have standard IDs; prefixes are not duplicated.</span>
+                  </li>
+                  <li>
+                    <span data-lang="vi">Gán đúng AXIS, tránh đẩy hết về 1 trục.</span>
+                    <span data-lang="en" hidden>AXIS is assigned correctly; avoid pushing everything into one axis.</span>
+                  </li>
+                  <li>
+                    <span data-lang="vi">Gắn REQ_TYPE và STATUS để đọc được “do luật / nội bộ” và “đủ / thiếu”.</span>
+                    <span data-lang="en" hidden>Assign REQ_TYPE and STATUS to read “by law / internal” and “available / missing”.</span>
+                  </li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <span data-lang="vi">Legal Directory Tree • Single-file HTML • Bộ từ điển + Hướng dẫn sử dụng</span>
+      <span data-lang="en" hidden>Legal Directory Tree • Single-file HTML • Dictionary + User Guide</span>
+    </footer>
+  </div>
+
+  <script>
+    const tabDict = document.getElementById('tabDict');
+    const tabGuide = document.getElementById('tabGuide');
+    const panelDict = document.getElementById('panelDict');
+    const panelGuide = document.getElementById('panelGuide');
+    const btnPrint = document.getElementById('btnPrint');
+    const btnCopyLink = document.getElementById('btnCopyLink');
+
+    const btnVI = document.getElementById('btnVI');
+    const btnEN = document.getElementById('btnEN');
+
+    const searchInput = document.getElementById('searchInput');
+    const searchHint = document.getElementById('searchHint');
+
+    let currentLang = 'vi';
+
+    function clearHighlights(){
+      document.querySelectorAll('.hl').forEach(el => el.classList.remove('hl'));
+    }
+
+    function visiblePanel(){
+      return panelDict.classList.contains('hide') ? panelGuide : panelDict;
+    }
+
+    function visibleLangRoot(){
+      const p = visiblePanel();
+      return p.querySelector('[data-lang="' + currentLang + '"]') || p;
+    }
+
+    function setTab(name, push=true){
+      const isDict = name === 'dict';
+      tabDict.classList.toggle('active', isDict);
+      tabGuide.classList.toggle('active', !isDict);
+      tabDict.setAttribute('aria-selected', isDict ? 'true' : 'false');
+      tabGuide.setAttribute('aria-selected', !isDict ? 'true' : 'false');
+      panelDict.classList.toggle('hide', !isDict);
+      panelGuide.classList.toggle('hide', isDict);
+      if(push) syncUrl();
+      clearHighlights();
+    }
+
+    function setLang(lang, push=true){
+      currentLang = lang;
+
+      btnVI.classList.toggle('active', lang === 'vi');
+      btnEN.classList.toggle('active', lang === 'en');
+
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.hidden = (el.getAttribute('data-lang') !== lang);
+      });
+
+      if (searchInput){
+        if (lang === 'vi'){
+          searchInput.placeholder = 'Nhập mã để highlight (VD: DOC-DISC-ADHOC) rồi Enter…';
+          searchHint.textContent = 'Highlight theo ID';
+        }else{
+          searchInput.placeholder = 'Enter a code to highlight (e.g., DOC-DISC-ADHOC) then press Enter…';
+          searchHint.textContent = 'Highlight by ID';
+        }
+      }
+
+      if(push) syncUrl();
+      clearHighlights();
+    }
+
+    function syncUrl(){
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', currentLang);
+      url.hash = tabGuide.classList.contains('active') ? '#guide' : '#dictionary';
+      history.replaceState({}, '', url);
+    }
+
+    function highlightText(query){
+      clearHighlights();
+      if(!query) return;
+
+      const root = visibleLangRoot();
+      const candidates = Array.from(root.querySelectorAll('li, p, td, .code, .quote, h2, h3'));
+      const q = query.trim().toUpperCase();
+      const hitBlocks = [];
+
+      for(const el of candidates){
+        const t = (el.textContent || '').toUpperCase();
+        if(t.includes(q)){
+          el.classList.add('hl');
+          hitBlocks.push(el);
+        }
+      }
+
+      if(hitBlocks.length){
+        hitBlocks[0].scrollIntoView({behavior:'smooth', block:'center'});
+      }else{
+        if (currentLang === 'vi'){
+          alert('Không tìm thấy trong tab hiện tại. Hãy kiểm tra lại mã hoặc chuyển tab.');
+        } else {
+          alert('Not found in the current tab. Please check the code or switch tabs.');
+        }
+      }
+    }
+
+    tabDict.addEventListener('click', () => setTab('dict'));
+    tabGuide.addEventListener('click', () => setTab('guide'));
+
+    btnVI.addEventListener('click', () => setLang('vi'));
+    btnEN.addEventListener('click', () => setLang('en'));
+
+    btnPrint.addEventListener('click', () => window.print());
+
+    btnCopyLink.addEventListener('click', async () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', currentLang);
+      url.hash = tabGuide.classList.contains('active') ? '#guide' : '#dictionary';
+      try{
+        await navigator.clipboard.writeText(url.toString());
+        if (currentLang === 'vi'){
+          btnCopyLink.querySelector('[data-lang="vi"]').textContent = 'Đã copy';
+          setTimeout(()=> btnCopyLink.querySelector('[data-lang="vi"]').textContent = 'Copy link', 1400);
+        } else {
+          btnCopyLink.querySelector('[data-lang="en"]').textContent = 'Copied';
+          setTimeout(()=> btnCopyLink.querySelector('[data-lang="en"]').textContent = 'Copy link', 1400);
+        }
+      }catch(e){
+        if (currentLang === 'vi'){
+          alert('Không copy được. Hãy copy URL trên thanh địa chỉ.');
+        } else {
+          alert('Copy failed. Please copy the URL from the address bar.');
+        }
+      }
+    });
+
+    if(searchInput){
+      searchInput.addEventListener('keydown', (ev) => {
+        if(ev.key === 'Enter'){
+          ev.preventDefault();
+          highlightText(searchInput.value);
+        }
+      });
+    }
+
+    // Initial load state
+    (function init(){
+      const url = new URL(window.location.href);
+      const lang = (url.searchParams.get('lang') || 'vi').toLowerCase();
+      const hash = (url.hash || '').toLowerCase();
+
+      setLang(lang === 'en' ? 'en' : 'vi', false);
+
+      if (hash.includes('guide')) setTab('guide', false);
+      else setTab('dict', false);
+
+      // Ensure placeholders match language
+      setLang(currentLang, false);
+    })();
+  </script>
+</body>
+</html>
